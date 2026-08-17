@@ -3,7 +3,6 @@
 **Carrera:** Analista en Sistemas / Licenciatura en Sistemas de Información  
 **Entregable:** Fase 1 - Definición de Dominio, Modelado Conceptual y Arquitectura NoSQL  
 
----
 
 ## 1. Definición del Dominio del Problema
 
@@ -24,7 +23,6 @@ MongoDB actúa como el motor central de persistencia y análisis documental:
 - **Consultas optimizadas (Query-Driven Design):** La persistencia se diseña en función directa de cómo la aplicación consulta los datos (búsqueda por código de barras, consulta de stock mínimo, emisión de comprobantes).
 - **Indexación multillave y flexibilidad de esquema:** Permite búsquedas ágiles por arrays de etiquetas/tags y propiedades específicas por lote sin rigidez estructural.
 
----
 
 ## 2. Modelado Conceptual Orientado a Documentos (Esquemas JSON)
 
@@ -162,11 +160,34 @@ Contiene el catálogo general de inventario, costos, precios, umbrales de stock 
   "dias_visita": ["MARTES", "VIERNES"],
   "activo": true
 }
+```
 
 
+## 3. Fundamentación Arquitectónica NoSQL
 
-Fundamentación Arquitectónica NoSQL
+### A. Justificación de Datos Embebidos (Embedding)
 
-Justificación de Datos Embebidos (Embedding)Ítems de Venta en la Colección ventas (Patrón Snapshot):Rendimiento de Lectura: El caso de uso más frecuente es emitir, reimprimir o consultar un comprobante. Al estar los ítems embebidos, se recupera toda la factura mediante una única operación findOne() sin necesidad de ejecutar uniones de datos ($lookup).Inmutabilidad y Consistencia Histórica: Si el precio de un producto sube en la colección productos, la venta pasada no debe verse alterada. Al embeber nombre, precio_unitario y descuento al momento del cobro, el documento queda sellado fiscalmente.Control de Tamaño (Límite 16 MB): La relación entre una venta y sus ítems es finita y acotada ($1:Few$, típicamente de 1 a 80 productos). El tamaño promedio del documento es de $\sim 2\text{ KB}$, muy lejos del límite físico de 16 MB de MongoDB.Direcciones y Contactos en clientes:Un cliente posee un número reducido de domicilios o vías de contacto ($1:Few$). Embeberlos en un array evita dispersar información que siempre se lee en conjunto al consultar la ficha del cliente.Desglose de Medios de Pago en ventas:Se admite cobro mixto (ej. efectivo y transferencia). Al ser un array pequeño (1 a 3 elementos), se incluye directamente dentro del documento transaccional.
+* **Ítems de Venta en la Colección `ventas` (Patrón Snapshot):**
+  * **Rendimiento de Lectura:** El caso de uso más frecuente es emitir, reimprimir o consultar un comprobante. Al estar los ítems embebidos, se recupera toda la factura mediante una única operación `findOne()` sin necesidad de ejecutar uniones de datos (`$lookup`).
+  * **Inmutabilidad y Consistencia Histórica:** Si el precio de un producto sube en la colección `productos`, la venta pasada no debe verse alterada. Al embeber `nombre`, `precio_unitario` y `descuento` al momento del cobro, el documento queda sellado fiscalmente.
+  * **Control de Tamaño (Límite 16 MB):** La relación entre una venta y sus ítems es finita y acotada (1:Few, típicamente de 1 a 80 productos). El tamaño promedio del documento es de ~2 KB, muy lejos del límite físico de 16 MB de MongoDB.
 
-Justificación de Datos Referenciados (Referencing)Relación productos ➔ proveedores (proveedor_id):Prevención de Inconsistencias: Un único proveedor abastece cientos de productos. Si se anidaran los datos de contacto del proveedor dentro de cada producto, cambiar un número telefónico obligaría a actualizar masivamente miles de documentos, consumiendo recursos y arriesgando inconsistencias.Normalización Estratégica: Se utiliza una referencia mediante ObjectId para mantener la entidad de proveedores desacoplada e independiente.Relación ventas ➔ clientes (cliente_id):Evitar el Antipatrón Document Growth: Un cliente recurrente puede acumular miles de compras a lo largo del tiempo. Si se anidaran las ventas dentro del documento del cliente, el array crecería indefinidamente (relación $1:Many$ no acotada), provocando fragmentación de memoria en la caché de WiredTiger y eventualmente superando el límite de 16 MB.Modelo de Referencia Directa: Las ventas referencian al cliente mediante cliente_id, conservando además una copia ligera de los datos fiscales para agilizar la emisión.Referencia producto_id dentro del ítem de venta:Se almacena el identificador original para garantizar la trazabilidad analítica de reposición y control de inventario hacia la colección productos.
+* **Direcciones y Contactos en `clientes`:**
+  * Un cliente posee un número reducido de domicilios o vías de contacto (1:Few). Embeberlos en un array evita dispersar información que siempre se lee en conjunto al consultar la ficha del cliente.
+
+* **Desglose de Medios de Pago en `ventas`:**
+  * Se admite cobro mixto (ej. efectivo y transferencia). Al ser un array pequeño (1 a 3 elementos), se incluye directamente dentro del documento transaccional.
+
+
+### B. Justificación de Datos Referenciados (Referencing)
+
+* **Relación `productos` ➔ `proveedores` (`proveedor_id`):**
+  * **Prevención de Inconsistencias:** Un único proveedor abastece cientos de productos. Si se anidaran los datos de contacto del proveedor dentro de cada producto, cambiar un número telefónico obligaría a actualizar masivamente miles de documentos, consumiendo recursos y arriesgando inconsistencias.
+  * **Normalización Estratégica:** Se utiliza una referencia mediante `ObjectId` para mantener la entidad de proveedores desacoplada e independiente.
+
+* **Relación `ventas` ➔ `clientes` (`cliente_id`):**
+  * **Evitar el Antipatrón Document Growth:** Un cliente recurrente puede acumular miles de compras a lo largo del tiempo. Si se anidaran las ventas dentro del documento del cliente, el array crecería indefinidamente (relación 1:Many no acotada), provocando fragmentación de memoria en la caché de WiredTiger y eventualmente superando el límite de 16 MB.
+  * **Modelo de Referencia Directa:** Las ventas referencian al cliente mediante `cliente_id`, conservando además una copia ligera de los datos fiscales para agilizar la emisión.
+
+* **Referencia `producto_id` dentro del ítem de venta:**
+  * Se almacena el identificador original para garantizar la trazabilidad analítica de reposición y control de inventario hacia la colección `productos`.
