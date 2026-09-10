@@ -191,3 +191,120 @@ Contiene el catálogo general de inventario, costos, precios, umbrales de stock 
 
 * **Referencia `producto_id` dentro del ítem de venta:**
   * Se almacena el identificador original para garantizar la trazabilidad analítica de reposición y control de inventario hacia la colección `productos`.
+
+
+---
+
+# Fase 2: Implementación Física, Sembrado y Consultas MQL
+
+## 1. Justificación de la Flexibilidad de Esquema
+Para demostrar la capacidad no relacional de MongoDB y la ventaja de no depender de esquemas tabulares rígidos con campos nulos forzados, se diseñaron variaciones estructurales justificadas directamente por la lógica de negocio de un almacén:
+
+1. **Atributos Bromatológicos Heterogéneos en `productos`:** 
+   - Los artículos perecederos lácteos o de fiambrería (`LAC-LECH-001`, `FIA-QSO-TYB`) incorporan el subdocumento `atributos_especificos` con `lote`, `fecha_vencimiento` y `temperatura_conservacion_celsius`. 
+   - Los productos secos de almacén o de limpieza omiten estos atributos sin desperdiciar almacenamiento.
+2. **Productos Fraccionables al Peso vs. Unitarios:** 
+   - El producto `FIA-QSO-TYB` añade la propiedad booleana `venta_al_peso: true` y almacena su stock en valores decimales (`14.5 kg`), a diferencia del resto de artículos que operan bajo unidades discretas enteras.
+3. **Diferenciación de Perfiles de Cliente:** 
+   - Los clientes particulares o de mostrador registran únicamente datos de contacto y DNI.
+   - Los clientes comerciales o mayoristas (`Rotisería La Abuela S.A.S.`, `Cafetería Central`) incorporan identificación tributaria (`cuit`), situación impositiva (`condicion_iva`) y el objeto anidado `cuenta_corriente` para la gestión de líneas de crédito.
+4. **Logística Integrada en `ventas`:** 
+   - Las ventas realizadas en mostrador contienen únicamente ítems y medios de pago.
+   - La transacción `FC-B-0001-00014521` añade el subdocumento anidado `envio_domicilio` con los datos de logística (chofer, dirección de entrega y franja horaria).
+
+---
+
+## 2. Sección de Pruebas de Consultas de Lectura (Read - MQL)
+
+Consulta 1: Filtrado Básico por Coincidencia Exacta
+Problema de Negocio: Permite al personal de caja o reposición listar de forma inmediata todos los productos activos que pertenecen al rubro "Almacén".
+```javascript
+db.productos.find({
+  categoria: "Almacén",
+  activo: true
+}); 
+```
+
+Consulta 2: Operadores de Comparación ($gt sobre Importes y Fechas)
+Problema de Negocio: Auditoría contable para identificar compras mayoristas o de alto valor (totales superiores a $10.000) concretadas a partir del 18 de agosto de 2026.
+```javascript
+db.ventas.find({
+  "totales.total_neto": { $gt: 10000.00 },
+  fecha_emision: { $gt: ISODate("2026-08-18T00:00:00Z") }
+});
+```
+
+Consulta 3: Notación de Punto (Dot Notation) sobre Objetos Anidados
+Problema de Negocio: El área de administración filtra los clientes comerciales que cuentan con una línea de crédito habilitada en su cuenta corriente y figuran inscriptos como Responsables Inscriptos ante el IVA.
+```javascript
+db.clientes.find({
+  "cuenta_corriente.habilitada": true,
+  condicion_iva: "RESPONSABLE_INSCRIPTO"
+});
+```
+
+Consulta 4: Proyección Específica con Exclusión Explícita del _id
+Problema de Negocio: Terminales de autoconsulta o verificación de precios en góndola. Para minimizar el consumo de ancho de banda y latencia de red, se solicitan únicamente el SKU, la descripción, el precio y las existencias, excluyendo el _id de la base de datos.
+```javascript
+db.productos.find(
+  { activo: true },
+  {
+    _id: 0,
+    sku: 1,
+    nombre: 1,
+    precio_venta: 1,
+    "stock.actual": 1
+  }
+);
+```
+
+Consulta 5: Filtrado en Arreglos con Operador $elemMatch
+Problema de Negocio: Detección de ventas por volumen o bulto cerrado. Se identifican comprobantes que contengan al menos un renglón con 3 o más unidades de un mismo artículo cuyo subtotal supere los $5.000.
+```javascript
+db.ventas.find({
+  items: {
+    $elemMatch: {
+      cantidad: { $gte: 3 },
+      subtotal: { $gt: 5000.00 }
+    }
+  }
+});
+```
+
+- Actualizaciones Atómicas y Eliminación Segura (Update & Delete)
+
+Operación 6: Actualización con $set (Modificación y Agregado de Propiedad)
+Problema de Negocio: Actualización comercial de precio sobre el aceite de girasol e incorporación de la bandera de control bromatológico requiere_refrigeracion.
+```javascript
+db.productos.updateOne(
+  { sku: "ALM-ACE-015" },
+  {
+    $set: {
+      precio_venta: 2100.00,
+      fecha_actualizacion: new Date(),
+      requiere_refrigeracion: false
+    }
+  }
+);
+```
+
+Operación 7: Decremento Atómico con $inc
+Problema de Negocio: Rebaja inmediata y segura de 2 unidades de stock físico tras una venta en mostrador, previniendo condiciones de carrera ante compras simultáneas.
+```javascript
+db.productos.updateOne(
+  { sku: "ALM-ACE-015" },
+  {
+    $inc: { "stock.actual": -2 }
+  }
+);
+```
+
+Operación 8: Eliminación Segura con Criterio Estricto (deleteOne)
+Problema de Negocio: Depuración del catálogo maestro. Se garantiza que un artículo solo pueda ser purgado físicamente si se encuentra dado de baja (activo: false), no registra existencias en el depósito (stock.actual: 0) y coincide su SKU unívoco.
+```javascript
+db.productos.deleteOne({
+  sku: "OBS-GAL-OLD",
+  activo: false,
+  "stock.actual": 0
+});
+```
