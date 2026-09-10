@@ -1,0 +1,213 @@
+[
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80102" },
+    "numero_comprobante": "FC-B-0001-00014520",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-17T11:20:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80203" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80304" },
+      "nombre_razon_social": "Mariana Gómez",
+      "identificacion_fiscal": "27-35890123-4",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80001" }, "sku": "ALM-ACE-015", "nombre": "Aceite de Girasol 1.5L", "cantidad": 2, "precio_unitario": 1850.00, "descuento_porcentaje": 0.00, "subtotal": 3700.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80002" }, "sku": "ALM-ARR-001", "nombre": "Arroz Largo Fino 1kg", "cantidad": 3, "precio_unitario": 950.00, "descuento_porcentaje": 5.00, "subtotal": 2707.50 }
+    ],
+    "totales": { "subtotal_bruto": 6550.00, "descuento_total": 142.50, "recargo": 0.00, "total_neto": 6407.50 },
+    "pagos": [
+      { "metodo": "TRANSFERENCIA", "monto": 4000.00, "referencia_comprobante": "TRF-9823411" },
+      { "metodo": "EFECTIVO", "monto": 2407.50, "referencia_comprobante": null }
+    ],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80103" },
+    "numero_comprobante": "FC-A-0001-00002010",
+    "tipo_comprobante": "FACTURA_A",
+    "fecha_emision": { "$date": "2026-08-17T14:40:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80201" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80303" },
+      "nombre_razon_social": "Rotisería La Abuela S.A.S.",
+      "identificacion_fiscal": "30-71665544-1",
+      "condicion_iva": "RESPONSABLE_INSCRIPTO"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80001" }, "sku": "ALM-ACE-015", "nombre": "Aceite de Girasol 1.5L", "cantidad": 5, "precio_unitario": 1850.00, "subtotal": 9250.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80004" }, "sku": "FIA-QSO-TYB", "nombre": "Queso Tybo en Barra (por Kg)", "cantidad": 3.5, "precio_unitario": 7800.00, "subtotal": 27300.00 }
+    ],
+    "totales": { "subtotal_bruto": 36550.00, "descuento_total": 1550.00, "total_neto": 35000.00 },
+    "pagos": [
+      { "metodo": "TRANSFERENCIA", "monto": 20000.00, "referencia_comprobante": "TRF-774411" },
+      { "metodo": "CUENTA_CORRIENTE", "monto": 15000.00, "referencia_comprobante": "CC-ROTI-01" }
+    ],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80104" },
+    "numero_comprobante": "FC-B-0001-00014521",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-18T18:20:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80202" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80302" },
+      "nombre_razon_social": "Lucas Rodríguez",
+      "identificacion_fiscal": "20-40112233-1",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80005" }, "sku": "BEB-GAS-COL", "nombre": "Gaseosa Cola 2.25L Retornable", "cantidad": 3, "precio_unitario": 2100.00, "subtotal": 6300.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80007" }, "sku": "ALM-YER-001", "nombre": "Yerba Mate Tradicional con Palo 1kg", "cantidad": 1, "precio_unitario": 3800.00, "subtotal": 3800.00 }
+    ],
+    "totales": { "subtotal_bruto": 10100.00, "descuento_total": 0.00, "recargo_envio": 800.00, "total_neto": 10900.00 },
+    "pagos": [{ "metodo": "MERCADO_PAGO_QR", "monto": 10900.00, "referencia_comprobante": "MP-55998822" }],
+    "envio_domicilio": {
+      "direccion_destino": "Calle Las Heras 340, Godoy Cruz",
+      "repartidor": "Jorge Valdivia",
+      "estado_envio": "ENTREGADO",
+      "franja_horaria": "19:00 - 20:30"
+    },
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80105" },
+    "numero_comprobante": "FC-B-0001-00014522",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-18T10:05:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80201" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80305" },
+      "nombre_razon_social": "Ana María Morales",
+      "identificacion_fiscal": "27-28456123-8",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80003" }, "sku": "LAC-LECH-001", "nombre": "Leche Entera Ultra Pasteurizada 1L", "cantidad": 4, "precio_unitario": 1300.00, "subtotal": 5200.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80009" }, "sku": "PAN-MOL-INT", "nombre": "Pan de Molde Integral Artesanal 600g", "cantidad": 1, "precio_unitario": 2400.00, "subtotal": 2400.00 }
+    ],
+    "totales": { "subtotal_bruto": 7600.00, "descuento_total": 0.00, "total_neto": 7600.00 },
+    "pagos": [{ "metodo": "DEBITO", "monto": 7600.00, "referencia_comprobante": "POS-3344" }],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80106" },
+    "numero_comprobante": "FC-A-0001-00002011",
+    "tipo_comprobante": "FACTURA_A",
+    "fecha_emision": { "$date": "2026-08-19T15:30:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80201" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80306" },
+      "nombre_razon_social": "Cafetería Central",
+      "identificacion_fiscal": "27-23889900-3",
+      "condicion_iva": "MONOTRIBUTO"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80003" }, "sku": "LAC-LECH-001", "nombre": "Leche Entera Ultra Pasteurizada 1L", "cantidad": 10, "precio_unitario": 1300.00, "subtotal": 13000.00 }
+    ],
+    "totales": { "subtotal_bruto": 13000.00, "descuento_total": 500.00, "total_neto": 12500.00 },
+    "pagos": [{ "metodo": "CUENTA_CORRIENTE", "monto": 12500.00, "referencia_comprobante": "CC-CAF-88" }],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80107" },
+    "numero_comprobante": "FC-B-0001-00014523",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-19T11:00:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80202" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80307" },
+      "nombre_razon_social": "Carlos Tevez",
+      "identificacion_fiscal": "20-31009988-5",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80006" }, "sku": "LIM-LAV-001", "nombre": "Lavandina Concentrada 1L", "cantidad": 2, "precio_unitario": 950.00, "subtotal": 1900.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80008" }, "sku": "ALM-FID-TAY", "nombre": "Fideos Tallarines al Huevo 500g", "cantidad": 4, "precio_unitario": 1250.00, "subtotal": 5000.00 }
+    ],
+    "totales": { "subtotal_bruto": 6900.00, "descuento_total": 0.00, "total_neto": 6900.00 },
+    "pagos": [{ "metodo": "EFECTIVO", "monto": 6900.00, "referencia_comprobante": null }],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80108" },
+    "numero_comprobante": "FC-B-0001-00014524",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-20T17:45:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80201" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80308" },
+      "nombre_razon_social": "Florencia Peña",
+      "identificacion_fiscal": "27-36778899-2",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80007" }, "sku": "ALM-YER-001", "nombre": "Yerba Mate Tradicional con Palo 1kg", "cantidad": 2, "precio_unitario": 3800.00, "subtotal": 7600.00 }
+    ],
+    "totales": { "subtotal_bruto": 7600.00, "descuento_total": 300.00, "total_neto": 7300.00 },
+    "pagos": [{ "metodo": "TRANSFERENCIA", "monto": 7300.00, "referencia_comprobante": "TRF-991122" }],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80109" },
+    "numero_comprobante": "FC-B-0001-00014525",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-20T09:30:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80202" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80309" },
+      "nombre_razon_social": "Maximiliano López",
+      "identificacion_fiscal": "20-33112244-7",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80001" }, "sku": "ALM-ACE-015", "nombre": "Aceite de Girasol 1.5L", "cantidad": 1, "precio_unitario": 1850.00, "subtotal": 1850.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80002" }, "sku": "ALM-ARR-001", "nombre": "Arroz Largo Fino 1kg", "cantidad": 2, "precio_unitario": 950.00, "subtotal": 1900.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80005" }, "sku": "BEB-GAS-COL", "nombre": "Gaseosa Cola 2.25L Retornable", "cantidad": 1, "precio_unitario": 2100.00, "subtotal": 2100.00 }
+    ],
+    "totales": { "subtotal_bruto": 5850.00, "descuento_total": 0.00, "total_neto": 5850.00 },
+    "pagos": [{ "metodo": "EFECTIVO", "monto": 5850.00, "referencia_comprobante": null }],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80110" },
+    "numero_comprobante": "FC-B-0001-00014526",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-21T14:10:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80201" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80310" },
+      "nombre_razon_social": "Comedor Comunitario El Sol",
+      "identificacion_fiscal": "30-66442211-9",
+      "condicion_iva": "EXENTO"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80002" }, "sku": "ALM-ARR-001", "nombre": "Arroz Largo Fino 1kg", "cantidad": 10, "precio_unitario": 950.00, "subtotal": 9500.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80008" }, "sku": "ALM-FID-TAY", "nombre": "Fideos Tallarines al Huevo 500g", "cantidad": 10, "precio_unitario": 1250.00, "subtotal": 12500.00 }
+    ],
+    "totales": { "subtotal_bruto": 22000.00, "descuento_total": 2000.00, "total_neto": 20000.00 },
+    "pagos": [{ "metodo": "TRANSFERENCIA", "monto": 20000.00, "referencia_comprobante": "TRF-MUN-2026" }],
+    "estado": "COMPLETADA"
+  },
+  {
+    "_id": { "$oid": "66a020f1c3d4e5f6a7b80111" },
+    "numero_comprobante": "FC-B-0001-00014527",
+    "tipo_comprobante": "FACTURA_B",
+    "fecha_emision": { "$date": "2026-08-21T12:00:00Z" },
+    "cajero_id": { "$oid": "66a030f1c3d4e5f6a7b80202" },
+    "cliente": {
+      "cliente_id": { "$oid": "66a040f1c3d4e5f6a7b80304" },
+      "nombre_razon_social": "Mariana Gómez",
+      "identificacion_fiscal": "27-35890123-4",
+      "condicion_iva": "CONSUMIDOR_FINAL"
+    },
+    "items": [
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80004" }, "sku": "FIA-QSO-TYB", "nombre": "Queso Tybo en Barra (por Kg)", "cantidad": 0.85, "precio_unitario": 7800.00, "subtotal": 6630.00 },
+      { "producto_id": { "$oid": "66a010f1c3d4e5f6a7b80009" }, "sku": "PAN-MOL-INT", "nombre": "Pan de Molde Integral Artesanal 600g", "cantidad": 1, "precio_unitario": 2400.00, "subtotal": 2400.00 }
+    ],
+    "totales": { "subtotal_bruto": 9030.00, "descuento_total": 0.00, "total_neto": 9030.00 },
+    "pagos": [{ "metodo": "DEBITO", "monto": 9030.00, "referencia_comprobante": "POS-5561" }],
+    "estado": "COMPLETADA"
+  }
+]

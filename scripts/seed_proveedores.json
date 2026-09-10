@@ -1,0 +1,102 @@
+[
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89999" },
+    "razon_social": "Distribuidora Cuyo S.A.",
+    "cuit": "30-71234567-9",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Roberto Fernández", "email": "ventas@distribuidoracuyo.com.ar", "telefono": "+54 9 261 4889900" },
+    "rubro_principal": "Alimentos y Bebidas",
+    "dias_visita": ["MARTES", "VIERNES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89902" },
+    "razon_social": "Lácteos La Serenísima Regional",
+    "cuit": "30-50123987-2",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Carla Benítez", "email": "cbenitez@mastellone.com.ar", "telefono": "+54 9 261 4112233" },
+    "rubro_principal": "Lácteos y Refrigerados",
+    "dias_visita": ["LUNES", "MIERCOLES", "VIERNES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89903" },
+    "razon_social": "Molinos Río de la Plata",
+    "cuit": "30-50012445-8",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Juan Cruz Morales", "email": "pedidos@molinos.com.ar", "telefono": "+54 9 11 43338800" },
+    "rubro_principal": "Harinas, Pastas y Aceites",
+    "dias_visita": ["JUEVES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89904" },
+    "razon_social": "Bebidas Andinas S.R.L.",
+    "cuit": "30-68994512-4",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Marcos Sosa", "email": "msosa@bebidasandinas.com", "telefono": "+54 9 261 4771122" },
+    "rubro_principal": "Aguas y Gaseosas",
+    "dias_visita": ["MIERCOLES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89905" },
+    "razon_social": "Química Limp Hogar",
+    "cuit": "30-71889923-1",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Valeria Paz", "email": "vpaz@limphogar.com.ar", "telefono": "+54 9 261 4330099" },
+    "rubro_principal": "Artículos de Limpieza",
+    "dias_visita": ["LUNES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89906" },
+    "razon_social": "Snacks & Golosinas Cuyo",
+    "cuit": "30-70554433-7",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Esteban Quiroga", "email": "esteban@snackscuyo.com", "telefono": "+54 9 261 4228811" },
+    "rubro_principal": "Golosinas y Snacks",
+    "dias_visita": ["MARTES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89907" },
+    "razon_social": "Frigorífico del Este S.A.",
+    "cuit": "30-61223344-5",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Damián Castro", "email": "comercial@frigoeste.com.ar", "telefono": "+54 9 263 4421199" },
+    "rubro_principal": "Fiambres y Embutidos",
+    "dias_visita": ["MARTES", "JUEVES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89908" },
+    "razon_social": "Panificadora San Martín",
+    "cuit": "20-25441188-4",
+    "condicion_iva": "MONOTRIBUTO",
+    "contacto_comercial": { "nombre_representante": "Luis Panelli", "email": "panificadora@sanmartin.com", "telefono": "+54 9 263 4552200" },
+    "rubro_principal": "Panificados y Masas",
+    "dias_visita": ["LUNES", "MIERCOLES", "VIERNES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89909" },
+    "razon_social": "Cafés e Infusiones de la Cordillera",
+    "cuit": "30-67891234-0",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Silvina Ríos", "email": "srios@cafescordillera.com.ar", "telefono": "+54 9 261 4990011" },
+    "rubro_principal": "Café, Té y Yerba",
+    "dias_visita": ["JUEVES"],
+    "activo": true
+  },
+  {
+    "_id": { "$oid": "66a010f1c3d4e5f6a7b89910" },
+    "razon_social": "Importadora de Conservas del Plata",
+    "cuit": "30-71445566-3",
+    "condicion_iva": "RESPONSABLE_INSCRIPTO",
+    "contacto_comercial": { "nombre_representante": "Ignacio Vidal", "email": "ividal@conservasdelplata.com", "telefono": "+54 9 11 55667788" },
+    "rubro_principal": "Enlatados y Conservas",
+    "dias_visita": ["VIERNES"],
+    "activo": false
+  }
+]
