@@ -322,7 +322,7 @@ El diseño del sistema contempla un clúster de MongoDB en configuración de **R
 graph TD
     App[Aplicación Cliente / Backend] -->|Conexión| RS{Clúster: Replica Set}
     
-    subgraph Alta Disponibilidad (Failover)
+    subgraph Alta_Disponibilidad [Alta Disponibilidad - Failover]
         P[(Nodo Primario)]
         S[(Nodo Secundario)]
         A((Nodo Árbitro))
