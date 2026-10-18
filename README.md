@@ -308,3 +308,66 @@ db.productos.deleteOne({
   "stock.actual": 0
 });
 ```
+
+
+
+## Fase 3: Infraestructura Base de Datos MongoDB: Replica Set, Transacciones ACID y Seguridad
+
+---
+
+### 1. Diagrama de Arquitectura
+El diseño del sistema contempla un clúster de MongoDB en configuración de **Replica Set**, asegurando tolerancia a fallos, redundancia de datos y un mecanismo de arbitraje para elecciones automáticas. La aplicación se conecta mediante una cadena de conexión resiliente que gestiona de manera transparente los cambios de estado en los nodos.
+
+```mermaid
+graph TD
+    App[Aplicación Cliente / Backend] -->|Conexión| RS{Clúster: Replica Set}
+    
+    subgraph Alta Disponibilidad (Failover)
+        P[(Nodo Primario)]
+        S[(Nodo Secundario)]
+        A((Nodo Árbitro))
+        
+        P <-->|Replicación Oplog| S
+        P -.-|Latidos / Votos| A
+        S -.-|Latidos / Votos| A
+    end
+    
+    RS --> P
+```
+
+---
+
+### 2. Bitácora del Failover
+Para validar la alta disponibilidad del sistema, se ejecutó una simulación controlada de caída del servidor primario. Al detener el proceso en el **Nodo Primario**, el clúster detectó la desconexión e inició automáticamente el proceso de votación y reconfiguración interna. Como resultado, el **Nodo Secundario** fue promovido a Primario, garantizando que el sistema permaneciera operativo sin pérdida de datos.
+
+**Evidencia de Failover:**
+
+![Elección de nuevo Primario](screenshots/failover1.png)
+*El sistema detecta la caída del Nodo 1 e inicia la elección de emergencia.*
+
+![Nodo Secundario asume el control](screenshots/failover2.png)
+*El nodo secundario asume exitosamente el rol primario para mantener el servicio activo.*
+
+---
+
+### 3. Código de la Transacción
+Se implementó un script utilizando la API de transacciones (`session.startTransaction()`) para simular un proceso de negocio crítico. Se probaron dos escenarios para garantizar la atomicidad (ACID): un escenario de éxito (**Commit**) que guarda los datos de manera permanente, y un escenario de fallo provocado (**Rollback**) que cancela la operación entera si ocurre un error a mitad del proceso, manteniendo la base de datos intacta.
+
+**Evidencia de Transacciones ACID:**
+
+![Transacciones Commit y Rollback](screenshots/transaccion.png)
+*Ejecución exitosa del Commit (venta registrada y stock descontado) y del Rollback (transacción abortada).*
+
+---
+
+### 4. Reporte de Securización
+Se aplicó el paradigma de *Security by Design*. Se modificó la configuración del servidor local en el archivo `mongod.conf` habilitando la autorización obligatoria (`security.authorization: "enabled"`). 
+
+Aplicando el principio de privilegios mínimos, se crearon los siguientes roles de acceso:
+1. Un usuario **administrador** general.
+2. Un usuario de aplicación (`appuser`) con privilegios `readWrite` restringidos exclusivamente a la base de datos de producción `donjuan_db`.
+
+**Evidencia de Seguridad:**
+
+![Bloqueo de Seguridad Unauthorized](screenshots/seguridad.png)
+*El servidor se encuentra blindado, exigiendo credenciales y rechazando cualquier intento de ejecución de comandos mediante accesos anónimos.*
