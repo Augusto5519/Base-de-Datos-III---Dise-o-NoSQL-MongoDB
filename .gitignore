@@ -1,0 +1,10 @@
+# Carpetas locales de datos, logs y archivos de clave del Replica Set
+local/
+*.key
+keyFile
+keyfile*
+*.log
+
+# Variables de entorno o credenciales locales
+.env
+*.secret
